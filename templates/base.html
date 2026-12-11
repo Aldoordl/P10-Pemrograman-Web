@@ -5,20 +5,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="data:,">
-    <title>{% block title %}Blog Kampus Django{% endblock %} - Pemrograman Web</title>
+    <title>{% block title %}Katalog Produk Django{% endblock %} - Pemrograman Web</title>
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 <body>
 
-    <!-- NAVBAR UTAMA (Diwarisi oleh post_list.html, post_detail.html, about.html) -->
+    <!-- NAVBAR UTAMA (Diwarisi oleh product_list.html, product_detail.html, about.html) -->
     <nav class="navbar">
         <div class="nav-container">
             <a href="/" class="brand-logo">
-                <span class="brand-icon">&#9632;</span> Blog Kampus
+                <span class="brand-icon">&#9632;</span> Katalog Produk
                 <span class="brand-badge">P-10: Django MVT</span>
             </a>
             <ul class="nav-links">
-                <li><a href="/">Beranda</a></li>
+                <li><a href="/">Produk</a></li>
+                <li><a href="/blog/">Blog Kampus</a></li>
                 <li><a href="/about/">Tentang</a></li>
                 <li><a href="/admin/" class="nav-admin">Panel Admin</a></li>
             </ul>
@@ -32,7 +33,7 @@
 
     <footer class="footer">
         <div class="footer-container">
-            <p>&copy; 2026 Blog Kampus &bull; Praktikum Pemrograman Web P10 (Django MVT, Model &amp; Admin)</p>
+            <p>&copy; 2026 Katalog Produk &bull; Praktikum Pemrograman Web P10 (Django MVT, Model &amp; Admin)</p>
         </div>
     </footer>
 

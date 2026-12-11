@@ -1,21 +1,21 @@
 {% extends 'base.html' %}
 
-{% block title %}Tentang Blog Kampus{% endblock %}
+{% block title %}Tentang Katalog Produk{% endblock %}
 
 {% block content %}
 <section class="detail-card">
     <span class="badge-cat" style="margin-bottom:0.6rem;display:inline-block">Arsitektur MVT Django</span>
-    <h1>Tentang Blog Kampus</h1>
+    <h1>Tentang Katalog Produk</h1>
     <p style="color:#475569;margin-bottom:1.25rem">Aplikasi ini dibangun pada <strong>Pertemuan 10 Pemrograman Web</strong> untuk mendemonstrasikan struktur framework Django (Model, View, Template), migrasi database SQLite otomatis, relasi <code>ForeignKey</code>, serta kustomisasi <strong>Django Admin</strong>.</p>
 
     <div class="info-grid">
         <div class="info-box">
             <h3>Model (<code>models.py</code>)</h3>
-            <p>Menyimpan struktur tabel <code>Category</code> dan <code>Post</code> lengkap dengan relasi ke <code>User</code> bawaan Django.</p>
+            <p>Menyimpan struktur tabel <code>Category</code>, <code>Post</code>, <code>Product</code>, dan <code>Order</code> lengkap dengan relasi <code>ForeignKey</code> serta method <code>total_price</code>.</p>
         </div>
         <div class="info-box">
             <h3>View (<code>views.py</code>)</h3>
-            <p>Memproses query Django ORM (<code>filter</code>, <code>icontains</code>, <code>order_by</code>, <code>count</code>, <code>get_object_or_404</code>).</p>
+            <p>Memproses query Django ORM (<code>icontains</code>, <code>order_by</code>, <code>count</code>, <code>get_object_or_404</code>).</p>
         </div>
         <div class="info-box">
             <h3>Template (<code>templates/</code>)</h3>
@@ -24,7 +24,7 @@
     </div>
 
     <div style="margin-top:1.25rem">
-        <a href="/" class="btn-primary">&larr; Lihat Daftar Artikel</a>
+        <a href="/" class="btn-primary">&larr; Lihat Daftar Produk</a>
     </div>
 </section>
 {% endblock %}

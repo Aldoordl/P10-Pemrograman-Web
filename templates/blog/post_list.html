@@ -9,12 +9,10 @@
             <h1>Artikel &amp; Berita Kampus</h1>
             <p class="hero-desc">Seluruh artikel di halaman ini dikelola langsung lewat <strong>Django Admin</strong> (<code>/admin</code>) dan diambil menggunakan <strong>Django ORM</strong>.</p>
         </div>
-        <!-- {{ total }} berasal dari Post.objects.filter(is_published=True).count() -->
         <span class="badge-count">Total: {{ total }} Artikel</span>
     </div>
 
-    <!-- FORM PENCARIAN & FILTER KATEGORI -> mengirim ?cari=...&kategori=... ke post_list() -->
-    <form action="/" method="GET" class="query-toolbar">
+    <form action="/blog/" method="GET" class="query-toolbar">
         <input type="text" name="cari" value="{{ cari }}" placeholder="Cari judul artikel...">
         <select name="kategori" onchange="this.form.submit()">
             <option value="">Semua Kategori</option>
@@ -24,12 +22,11 @@
         </select>
         <button type="submit" class="btn-primary">Cari</button>
         {% if cari or kat %}
-            <a href="/" class="btn-secondary">Reset</a>
+            <a href="/blog/" class="btn-secondary">Reset</a>
         {% endif %}
     </form>
 </section>
 
-<!-- DAFTAR ARTIKEL -> looping variabel posts dari blog/views.py -->
 <div class="post-grid">
     {% for post in posts %}
     <article class="post-card">
@@ -37,11 +34,11 @@
             <span class="badge-cat">{{ post.category.name }}</span>
             <span class="meta-date">{{ post.created_at|date:"d M Y" }}</span>
         </div>
-        <h2><a href="/post/{{ post.id }}/">{{ post.title }}</a></h2>
+        <h2><a href="/blog/post/{{ post.id }}/">{{ post.title }}</a></h2>
         <p class="post-excerpt">{{ post.content|truncatewords:24 }}</p>
         <div class="post-footer">
             <span class="author-tag">Penulis: <strong>{{ post.author.username }}</strong></span>
-            <a href="/post/{{ post.id }}/" class="read-more">Baca selengkapnya &rarr;</a>
+            <a href="/blog/post/{{ post.id }}/" class="read-more">Baca selengkapnya &rarr;</a>
         </div>
     </article>
     {% empty %}

@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block title %}Daftar Produk{% endblock %}
+
+{% block content %}
+<section class="hero-card">
+    <div class="hero-top">
+        <div>
+            <h1>Katalog Produk</h1>
+            <p class="hero-desc">Seluruh produk di halaman ini dikelola langsung lewat <strong>Django Admin</strong> (<code>/admin</code>) dan diambil menggunakan <strong>Django ORM</strong>.</p>
+        </div>
+        <span class="badge-count">Total: {{ total }} Produk</span>
+    </div>
+
+    <form action="/" method="GET" class="query-toolbar">
+        <input type="text" name="cari" value="{{ cari }}" placeholder="Cari nama produk...">
+        <select name="urut" onchange="this.form.submit()">
+            <option value="">Terbaru</option>
+            <option value="harga_asc" {% if urut == 'harga_asc' %}selected{% endif %}>Harga Terendah</option>
+            <option value="harga_desc" {% if urut == 'harga_desc' %}selected{% endif %}>Harga Tertinggi</option>
+        </select>
+        <button type="submit" class="btn-primary">Cari</button>
+        {% if cari or urut %}
+            <a href="/" class="btn-secondary">Reset</a>
+        {% endif %}
+    </form>
+</section>
+
+<div class="post-grid">
+    {% for product in products %}
+    <article class="post-card">
+        <div class="post-meta">
+            <span class="badge-cat">Rp {{ product.price }}</span>
+            <span class="meta-date">Stok: {{ product.stock }}</span>
+        </div>
+        <h2><a href="/product/{{ product.id }}/">{{ product.name }}</a></h2>
+        <p class="post-excerpt">{{ product.description|truncatewords:24 }}</p>
+        <div class="post-footer">
+            <span class="author-tag">Ditambahkan: <strong>{{ product.created_at|date:"d M Y" }}</strong></span>
+            <a href="/product/{{ product.id }}/" class="read-more">Lihat detail &rarr;</a>
+        </div>
+    </article>
+    {% empty %}
+    <div class="empty-state">
+        <h3>Belum ada produk di katalog</h3>
+        <p>Masuk ke <a href="/admin/"><strong>Panel Admin (/admin)</strong></a>, buat minimal 1 Produk, lalu refresh halaman ini!</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

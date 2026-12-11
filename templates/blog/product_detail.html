@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ product.name }}{% endblock %}
+
+{% block content %}
+<article class="detail-card">
+    <div class="post-meta" style="margin-bottom:0.8rem">
+        <span class="badge-cat">Rp {{ product.price }}</span>
+        <span class="meta-date">Stok: <strong>{{ product.stock }}</strong></span>
+        <span class="meta-date">&bull; {{ product.created_at|date:"d M Y, H:i" }} WIB</span>
+    </div>
+
+    <h1>{{ product.name }}</h1>
+    <div class="detail-slug">Slug URL: <code>{{ product.slug|default:"(belum diisi)" }}</code></div>
+
+    <div class="detail-body">
+        {{ product.description|linebreaks }}
+    </div>
+
+    <div class="detail-actions">
+        <a href="/" class="btn-secondary">&larr; Kembali ke Beranda</a>
+        <a href="/admin/blog/product/{{ product.id }}/change/" class="btn-primary">Edit di Django Admin</a>
+    </div>
+</article>
+{% endblock %}

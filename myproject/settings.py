@@ -17,6 +17,7 @@ INSTALLED_APPS = [
     # [LANGKAH 1] DAFTARKAN APLIKASI 'blog'
     # Aksi : Tambahkan 'blog', tepat di bawah baris ini:
     # -----------------------------------------------------------------
+    'blog',
 ]
 
 MIDDLEWARE = [
